@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_impending" android:icon="@drawable/ic_impending" android:title="Impending" />
+    <item android:id="@+id/nav_oneoff"    android:icon="@drawable/ic_oneoff"    android:title="One-off" />
+    <item android:id="@+id/nav_recurring" android:icon="@drawable/ic_recurring" android:title="Recurring" />
+    <item android:id="@+id/nav_stats"     android:icon="@drawable/ic_stats"     android:title="Stats" />
+</menu>

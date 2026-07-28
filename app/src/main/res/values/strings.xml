@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TasksInHandPrototype</string>
+    <string name="add_task">Add task</string>
+</resources>

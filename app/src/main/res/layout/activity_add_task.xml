@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical">
+
+    <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@color/primary"
+                app:navigationIcon="@drawable/ic_back"
+                app:navigationIconTint="@color/white"
+                app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+            <!-- Title -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Title" android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
+            <EditText
+                    android:id="@+id/title_input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="What needs doing?" android:inputType="text" />
+
+            <!-- Category -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Category"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+            <Spinner
+                    android:id="@+id/category_spinner"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+
+            <!-- Priority -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Priority"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+            <RadioGroup
+                    android:id="@+id/priority_group"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                <RadioButton android:id="@+id/priority_low" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="Low" android:checked="true" />
+                <RadioButton android:id="@+id/priority_medium" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="Medium" />
+                <RadioButton android:id="@+id/priority_high" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="High" />
+            </RadioGroup>
+
+            <!-- Type -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Type"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+            <RadioGroup
+                    android:id="@+id/type_group"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                <RadioButton android:id="@+id/type_one_off" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="One-off" />
+                <RadioButton android:id="@+id/type_recurring" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="Recurring" />
+                <RadioButton android:id="@+id/type_long_term" android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" android:text="Long-term goal" />
+            </RadioGroup>
+
+            <!-- Recurrence (shown only when "Recurring" is picked) -->
+            <LinearLayout
+                    android:id="@+id/recurrence_layout"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:visibility="gone">
+                <TextView
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="Repeat every (days)"
+                        android:textColor="@color/text_secondary" />
+                <EditText
+                        android:id="@+id/recurrence_input"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="e.g. 7" android:inputType="number" />
+            </LinearLayout>
+
+            <!-- Due date -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Due date"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+            <Button
+                    android:id="@+id/due_date_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="Due: today" />
+
+            <!-- Due time -->
+            <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Due time"
+                    android:textColor="@color/text_primary" android:textStyle="bold" />
+            <Button
+                    android:id="@+id/due_time_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="Time: 11:59 PM" />
+
+            <!-- Save -->
+            <Button
+                    android:id="@+id/save_button"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:backgroundTint="@color/primary"
+                    android:text="Save task" android:textColor="@color/white" />
+
+            <!-- Delete (edit mode only) -->
+            <Button
+                    android:id="@+id/delete_button"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:backgroundTint="@color/accent"
+                    android:text="Delete task" android:textColor="@color/white"
+                    android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
